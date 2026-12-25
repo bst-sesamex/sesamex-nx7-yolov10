@@ -1,0 +1,221 @@
+schema: 1
+name: sesamex-nx7-yolov10
+chip: NX-7100-D032-L
+bstnnx: bst_ai_tools 2.2.0-a2000l (BSTNNX FP16)
+bsnnrt: 0.13 (board libbsnnrt v1.5.7)
+precision: f16
+input:
+  size:
+  - 640
+  - 640
+  format: RGB
+  mean: 0
+  scale: 0.00390625
+task:
+  description: object detection (COCO, 80 classes)
+  chips:
+    a2000l:
+    - variant: yolov10n
+      fps_sampbench: 823.72
+      files:
+        metadata.bin:
+          size: 221
+          sha256: a5205696e056730389226fa6bce1b1f4f2055eac89d139be05a25f7fe0dccbd0
+        weight_0.bin:
+          size: 6542720
+          sha256: 175fc6aa8e8a0df93e6f876cc4415aded2d91097f9be2406b73db1b232d320a2
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 158452
+          sha256: 1e337ac8653270de48ba450b7038018904658758dcc62482bb98929c2d83e60a
+        rvv_lib.bin:
+          size: 163840
+          sha256: 28e65c07706f6d05bbf898a88cd8b958bda26301c1369be41fbc9f40653f267c
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov10_det/yolov10n_build.log (2026-12-15)
+        board:
+          date: 2026-12-19
+          images: 100 (COCO test split, random, seed 0)
+          reference: onnxruntime FP32 (conversion/assets/onnx/yolov10n.onnx)
+          method: detection-level agreement (score>=0.25, class + IoU>=0.5)
+          matched: 422/421
+          match_rate: '99.53%'
+          min_iou: '0.9459'
+          max_abs_error: '1.908 px'
+          max_score_error: '0.2143'
+          result: PASS
+    - variant: yolov10s
+      fps_sampbench: 576.37
+      files:
+        metadata.bin:
+          size: 221
+          sha256: fb535557edc509659e937f12fe7c10dcb8297f7994dd7f54ba7ed0bd27c46bca
+        weight_0.bin:
+          size: 16398112
+          sha256: 4b3e68fcf366a2fcd9a1e8f15a5bbec8df9731d3fd8d206e362520ac9d3ac5ec
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 194540
+          sha256: d9dc652295e64e7a1a3c498f4f1daa637fe7043bb6bb38183a218bf4c91b1232
+        rvv_lib.bin:
+          size: 163840
+          sha256: 28e65c07706f6d05bbf898a88cd8b958bda26301c1369be41fbc9f40653f267c
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov10_det/yolov10s_build.log (2026-12-15)
+        board:
+          date: 2026-12-19
+          images: 100 (COCO test split, random, seed 0)
+          reference: onnxruntime FP32 (conversion/assets/onnx/yolov10s.onnx)
+          method: detection-level agreement (score>=0.25, class + IoU>=0.5)
+          matched: 580/577
+          match_rate: '99.14%'
+          min_iou: '0.9480'
+          max_abs_error: '0.579 px'
+          max_score_error: '0.2957'
+          result: PASS
+    - variant: yolov10m
+      fps_sampbench: 345.78
+      files:
+        metadata.bin:
+          size: 221
+          sha256: 8ff279c25095691793a3b20942e99478162cb0d3454a00a9e58e067644673545
+        weight_0.bin:
+          size: 33286368
+          sha256: 681273dd7771956fe6bf80d2d7d764cb11b6bd5f323bc1bd93b14a2e44b050ed
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 260604
+          sha256: 2cb0876381019dbbb8a90865cb1d49658275a281009642e36f6ca5c67ad79076
+        rvv_lib.bin:
+          size: 163840
+          sha256: 28e65c07706f6d05bbf898a88cd8b958bda26301c1369be41fbc9f40653f267c
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov10_det/yolov10m_build.log (2026-12-15)
+        board:
+          date: 2026-12-19
+          images: 100 (COCO test split, random, seed 0)
+          reference: onnxruntime FP32 (conversion/assets/onnx/yolov10m.onnx)
+          method: detection-level agreement (score>=0.25, class + IoU>=0.5)
+          matched: 579/578
+          match_rate: '99.48%'
+          min_iou: '0.9415'
+          max_abs_error: '2.740 px'
+          max_score_error: '0.0420'
+          result: PASS
+    - variant: yolov10b
+      fps_sampbench: 267.95
+      files:
+        metadata.bin:
+          size: 221
+          sha256: fab1b7466eb8f23f111d26f276f9b7b796d44d59ffd760ece6338705c2c737bc
+        weight_0.bin:
+          size: 39011840
+          sha256: ee14bd506d4353c4138f2ecc95c2432efd960231580d6b5d91ea0b219177bb90
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 292844
+          sha256: c9ea0b8d947acb4841eabdca034dbf0b2e5adb130177c3e9d88eaf36ae617c0f
+        rvv_lib.bin:
+          size: 163840
+          sha256: 28e65c07706f6d05bbf898a88cd8b958bda26301c1369be41fbc9f40653f267c
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov10_det/yolov10b_build.log (2026-12-15)
+        board:
+          date: 2026-12-19
+          images: 100 (COCO test split, random, seed 0)
+          reference: onnxruntime FP32 (conversion/assets/onnx/yolov10b.onnx)
+          method: detection-level agreement (score>=0.25, class + IoU>=0.5)
+          matched: 597/591
+          match_rate: '98.99%'
+          min_iou: '0.9382'
+          max_abs_error: '0.591 px'
+          max_score_error: '0.1368'
+          result: PASS
+    - variant: yolov10l
+      fps_sampbench: 217.25
+      files:
+        metadata.bin:
+          size: 221
+          sha256: cf0432c9e9445e1e7894bff14c8dbbbe23fe6863527ba728534b5f2e0429b364
+        weight_0.bin:
+          size: 49316064
+          sha256: 3fa0c2892d49fe6a339e4eef2f49dabb80b1c4a1f9e9ebd035701d7acd225299
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 363736
+          sha256: e7104daafaa2e5f81df10d9efd4fbab6ef9a9da6be7faeea2b05318979066307
+        rvv_lib.bin:
+          size: 163840
+          sha256: 28e65c07706f6d05bbf898a88cd8b958bda26301c1369be41fbc9f40653f267c
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov10_det/yolov10l_build.log (2026-12-15)
+        board:
+          date: 2026-12-19
+          images: 100 (COCO test split, random, seed 0)
+          reference: onnxruntime FP32 (conversion/assets/onnx/yolov10l.onnx)
+          method: detection-level agreement (score>=0.25, class + IoU>=0.5)
+          matched: 591/584
+          match_rate: '98.82%'
+          min_iou: '0.9477'
+          max_abs_error: '0.857 px'
+          max_score_error: '0.1562'
+          result: PASS
+    - variant: yolov10x
+      fps_sampbench: 162.63
+      files:
+        metadata.bin:
+          size: 221
+          sha256: 0f401027fa32d9600871dafd4c8723d9cb005dddc58fcd2cd0b79cd4e80a068a
+        weight_0.bin:
+          size: 63185952
+          sha256: 0a323d3ebb168d179fa5ed85612acefaf70e35da4dabf19b4b84be9fad15ae51
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 382816
+          sha256: 73cc4092ac806122f659565697791e0ddb40b59d0503006adb600de60eb0a6bc
+        rvv_lib.bin:
+          size: 163840
+          sha256: 28e65c07706f6d05bbf898a88cd8b958bda26301c1369be41fbc9f40653f267c
+      validation:
+        method: bst_run full simulation bit-match (reference + simulator compare)
+        tensors_passed: all
+        result: PASS
+        source: output_a2000l/yolov10_det/yolov10x_build.log (2026-12-15)
+        board:
+          date: 2026-12-19
+          images: 100 (COCO test split, random, seed 0)
+          reference: onnxruntime FP32 (conversion/assets/onnx/yolov10x.onnx)
+          method: detection-level agreement (score>=0.25, class + IoU>=0.5)
+          matched: 617/616
+          match_rate: '99.68%'
+          min_iou: '0.8910'
+          max_abs_error: '0.724 px'
+          max_score_error: '0.2800'
+          result: PASS
